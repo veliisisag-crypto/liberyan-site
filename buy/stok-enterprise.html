@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberyan Stok — Enterprise — Liberyan</title>
+<meta name="description" content="Liberyan Stok — Enterprise lisansini satin al.">
+<link rel="icon" type="image/jpeg" href="../assets/liberyan-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#211E1B; --surface:#2B2723; --ink:#ECE6DA; --muted:#A79C8C;
+    --border:rgba(198,138,82,0.22); --border-soft:rgba(236,230,218,0.08);
+    --copper:#C6884F; --copper-light:#E3AD78; --copper-dark:#8B5A2B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(1100px 500px at 50% -10%, rgba(198,136,79,0.10), transparent 60%), var(--bg);
+    color:var(--ink); font-family:'Inter',sans-serif;
+  }
+  .card{
+    max-width:420px; width:100%; margin:24px; background:var(--surface);
+    border:1px solid var(--border-soft); border-radius:16px; padding:40px 32px; text-align:center;
+  }
+  .card img{height:44px; width:auto; margin-bottom:22px; border-radius:5px;}
+  .card h1{
+    font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; margin:0 0 6px; color:var(--ink);
+  }
+  .card .price{
+    font-family:'IBM Plex Mono',monospace; font-size:32px; font-weight:600; color:var(--copper-light); margin:14px 0 4px;
+  }
+  .card .period{font-size:13px; color:var(--muted); margin-bottom:26px;}
+  .buy-btn{
+    display:inline-block; width:100%; padding:15px; border-radius:9px; font-weight:700; font-size:15.5px;
+    background:linear-gradient(135deg,var(--copper-light),var(--copper-dark)); color:#221D17; border:none; cursor:pointer;
+  }
+  .buy-btn:active{filter:brightness(0.95);}
+  .status{font-size:12.5px; color:var(--muted); margin-top:18px;}
+  .back{display:inline-block; margin-top:22px; font-size:12.5px; color:var(--muted); text-decoration:none; border-bottom:1px solid var(--border-soft);}
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="../assets/liberyan-logo.jpg" alt="Liberyan">
+    <h1>Liberyan Stok — Enterprise</h1>
+    <div class="price">$38</div>
+    <div class="period">/ yıllık</div>
+    <button class="buy-btn" id="buyBtn">Odemeyi Baslat</button>
+    <div class="status" id="statusMsg"></div>
+    <a class="back" href="https://liberyan.com">&larr; liberyan.com adresine don</a>
+  </div>
+
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    Paddle.Initialize({ token: "live_3b91a43c8f81de78324a17a248f" });
+
+    function openCheckout(){
+      Paddle.Checkout.open({
+        items: [{ priceId: "pri_01kxrvbj3ahb72ya22xbf9dk6n", quantity: 1 }],
+        settings: { displayMode: "overlay", theme: "light", locale: "tr" }
+      });
+    }
+
+    document.getElementById('buyBtn').addEventListener('click', openCheckout);
+
+    // Sayfa acilir acilmaz odeme penceresini otomatik denemek icin (tarayici izin verirse)
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        try { openCheckout(); } catch(e) {}
+      }, 400);
+    });
+  </script>
+</body>
+</html>
