@@ -76,6 +76,20 @@
     transition:filter .15s;
   }
   .nav-download:hover{filter:brightness(1.08);}
+  .dl-menu{position:relative;}
+  .dl-menu summary{list-style:none;cursor:pointer;user-select:none;}
+  .dl-menu summary::-webkit-details-marker{display:none;}
+  .dl-menu .caret{margin-left:1px;transition:transform .15s;}
+  .dl-menu[open] .caret{transform:rotate(180deg);}
+  .dl-list{
+    position:absolute;right:0;top:calc(100% + 8px);min-width:230px;z-index:60;
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.45);
+  }
+  .dl-list a{display:block;padding:10px 12px;border-radius:7px;transition:background .15s;}
+  .dl-list a:hover{background:rgba(198,136,79,0.12);}
+  .dl-list b{display:block;font-size:14px;font-weight:600;color:var(--ink);}
+  .dl-list span{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
   .nav-cta{
     border:1px solid var(--border);color:var(--ink);padding:8px 16px;
     border-radius:8px;font-size:13.5px;font-weight:600;
@@ -259,7 +273,13 @@
         <button id="lang-btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
       </div>
       <a class="nav-cta" href="#urunler"><span class="i18n" data-lang="tr">Fiyatları Gör</span><span class="i18n" data-lang="en" style="display:none">View Pricing</span></a>
-      <a class="nav-download" href="downloads/app-debug.apk" download="Liberyan-QR.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="i18n" data-lang="tr">İndir</span><span class="i18n" data-lang="en" style="display:none">Download</span></a>
+      <details class="dl-menu">
+        <summary class="nav-download"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="i18n" data-lang="tr">İndir</span><span class="i18n" data-lang="en" style="display:none">Download</span><svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="dl-list">
+          <a href="downloads/qr-foto-transfer.apk" download="QR-Foto-Transfer.apk"><b>QR Foto Transfer</b><span>Android APK · 15,9 MB</span></a>
+          <a href="downloads/welly-music.apk" download="Welly-Music-V20.18.apk"><b>Welly Music</b><span>Android APK · V20.18 · 12,2 MB</span></a>
+        </div>
+      </details>
       <button class="nav-toggle" aria-label="Menü">☰</button>
     </div>
   </div>
@@ -670,6 +690,9 @@
     document.getElementById('lang-btn-en').classList.toggle('active', lang === 'en');
     try { localStorage.setItem('liberyan-lang', lang); } catch(e) {}
   }
+  document.addEventListener('click', function(e){
+    document.querySelectorAll('.dl-menu[open]').forEach(function(m){ if (!m.contains(e.target)) m.removeAttribute('open'); });
+  });
   (function(){
     var saved = 'tr';
     try { saved = localStorage.getItem('liberyan-lang') || 'tr'; } catch(e) {}
